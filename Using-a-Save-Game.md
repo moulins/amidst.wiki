@@ -52,7 +52,7 @@ The `level.dat` file contains the Singleplayer player information, while the `pl
 
 If the save game is loaded as a Singleplayer World, Minecraft always reads the player information from the `level.dat` file. However, it writes player information to both, the `level.dat` file and the multiplayer directory (`players` or `playerdata`).
 
-Here is the decision table that is used by Amidst to detects which player information should be used, depending on the existence of player information:
+Here is the decision table that is used by Amidst to detect which player information should be used, depending on the existence of player information:
 
 | `level.dat` | `players` | `playerdata` |   |
 |:-:|:-:|:-:|---|
@@ -65,7 +65,7 @@ Here is the decision table that is used by Amidst to detects which player inform
 | X | X |   | ask, multiplayer = `players` |
 | X | X | X | ask, multiplayer = `playerdata` |
 
-Sadly, this results in a situation where Amidst always has to ask the user when a save game is loaded that was never used as a Multiplayer, but only as a Singleplayer World.
+Sadly, this results in a situation where Amidst always has to ask the user when a save game is loaded that was never used as a Multiplayer World, but only as a Singleplayer World.
 
 We also see that if there is player information in the `playerdata` directory, Amidst will never use the outdated player information in the `players` directory.
 
