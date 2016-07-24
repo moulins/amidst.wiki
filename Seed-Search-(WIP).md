@@ -57,7 +57,7 @@ TODO: Do we want to have a square area or a circle area by default (which is the
 * `[minScore]`: If specified, the sum of all of the children's score must be at least `minScore` for the criterion to match (0 by default).
 
 ###Group reference
-* `group`: The name of the group to reference.
+* `group`: The name of the group to reference. It is illegal for group references to form a cycle, directly or indirectly. If such a cycle is found, an error message will be displayed when launching the search.
 
 **Shorthand:** `"foo"` is equivalent to `{ "group": "foo" }`.
 
