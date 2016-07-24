@@ -23,3 +23,6 @@ Not all of Amidst's features can be discovered through the GUI. Here are some ex
 * [[Building from Source Code]]
 * [[Creating a Release]]
 * [Roadmap](https://github.com/toolbox4minecraft/amidst/milestones)
+
+## Planned features
+* [[Seed Search (WIP)]]
