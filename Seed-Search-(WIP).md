@@ -3,3 +3,63 @@ This page describes a work-in-progress feature. All the information present here
 
 TODO: Write overview of the feature
 
+# Filter syntax
+AMIDST uses a .json format to specify the search parameters; its syntax is be explained here
+
+**Notes**
+* An optional property is enclosed in brackets `[like this]`
+* Coordinates are notated `[x,y]`, for example `[150,-10]`
+* Unless specified, all optional booleans are `false` by default
+
+## Root structure
+* `[groups]`: A list of named criteria (see criterion format below). The seed will be tested against each group, and the results displayed (unless the group is `ignore`'d).
+* `[match]`: A criterion used to filter the seeds: only the seeds which match this criterion will be displayed. If not specified, all seeds which match at least one group will be displayed.
+* `[ignore]`: A list of groups to ignore: their match information won't be displayed and they won't participate in the global match score.
+* `[center]`: The default center of the filter, used by criteria when no center is given: world spawn by default.
+
+## Criterion format
+
+There are five types of criterion:
+* Biome criterion: Search for specific biomes inside an area.
+* Structure criterion: Search for specific structures inside an area.
+* And criterion: Matches only if all of its children match.
+* Or criterion: Matches only if at least one of its children matches.
+* Group reference: References another group.
+
+###Shared properties
+These properties are shared by all criteria:
+* `[center]`: The center of the criterion. This property is inherited by all children if not redefined.
+* `[negate]`: Negate the criterion.
+* `[score]`: The score of the criterion. (see Scoring section below).
+
+###Biome criterion
+* `radius`: The radius of the area to search the biome/structure in.
+* `biomes`: A list of biome names. If one of these biomes is found, the criterion matches.
+* `[variants]`: If true, all variants of a biome will match their "main" counterpart. For example, a Forest M biome will match `["Forest"]`.
+* `[shape]`: The shape of the area. The possible values are : `"circle"`, `"square"`.  
+TODO: Do we want to have a square area or a circle area by default (which is the fastest/most useful?).
+
+###Structure criterion
+* All the biome criterion properties' are usable in a structure criterion.
+* `structures`: A list of structure names. If one of these structures is found, the criterion matches.
+* `[biomes]`: If specified, only the structures which are on a biome in this list will match.
+* `[cluster]`: If specified, search for a cluster of structures of the same type.
+  * `number`: The number of structures in the cluster.
+  * `size`: The maximum distance between each structure of the cluster.
+
+###And criterion
+* `and`: The list of criterion which must be matched. Children criteria with a score don't need to match for the `and` criterion to match. 
+
+**Shorthand:** `[...]` is equivalent to `{ "and": [...] }`.
+
+###Or criterion
+* `or`: The criterion will match if at least one of the criteria in this list matches.
+* `[minScore]`: If specified, the sum of all of the children's score must be at least `minScore` for the criterion to match (0 by default).
+
+###Group reference
+* `group`: The name of the group to reference.
+
+**Shorthand:** `"foo"` is equivalent to `{ "group": "foo" }`.
+
+# Scoring
+TODO
