@@ -1,5 +1,5 @@
 
-This page describes a work-in-progress feature. All the information present here may change without notice.
+This page describes a work-in-progress feature which may not be working as described. All the information present here may change without notice.
 
 TODO: Write overview of the feature
 
