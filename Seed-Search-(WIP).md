@@ -45,7 +45,7 @@ TODO: Do we want to have a square area or a circle area by default (which is the
 * `[biomes]`: If specified, only the structures which are on a biome in this list will match.
 * `[cluster]`: If specified, search for a cluster of structures of the same type.
   * `number`: The number of structures in the cluster.
-  * `size`: The maximum distance between each structure of the cluster.
+  * `[size]`: The maximum distance between each structure of the cluster. If not specified, there is no maximum distance.
 
 ###And criterion
 * `and`: The list of criterion which must be matched. Children criteria with a score don't need to match for the `and` criterion to match. 
