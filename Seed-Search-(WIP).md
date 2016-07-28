@@ -15,7 +15,7 @@ AMIDST uses a .json format to specify the search parameters; its syntax is be ex
 * `[groups]`: A list of named criteria (see criterion format below). The seed will be tested against each group, and the results displayed (unless the group is `ignore`'d).
 * `[match]`: A criterion used to filter the seeds: only the seeds which match this criterion will be displayed. If not specified, all seeds which match at least one group will be displayed.
 * `[ignore]`: A list of groups to ignore: their match information won't be displayed and they won't participate in the global match score.
-* `[center]`: The default center of the filter, used by criteria when no center is given: world spawn by default.
+* `[center]`: The default center of the filter, act as a global offset for all criteria; world spawn by default.
 
 ## Criterion format
 
@@ -28,7 +28,7 @@ There are five types of criterion:
 
 ###Shared properties
 These properties are shared by all criteria:
-* `[center]`: The center of the criterion. This property is inherited by all children if not redefined.
+* `[center]`: The center of the criterion (default [0;0]). This is *always* relative to the parent's value (or the global value if the criterion has no parent).
 * `[negate]`: Negate the criterion.
 * `[score]`: The score of the criterion. (see Scoring section below).
 
