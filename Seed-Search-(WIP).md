@@ -15,7 +15,9 @@ AMIDST uses a .json format to specify the search parameters; its syntax is be ex
 * `[groups]`: A list of named criteria (see criterion format below). The seed will be tested against each group, and the results displayed (unless the group is `ignore`'d).
 * `[match]`: A criterion used to filter the seeds: only the seeds which match this criterion will be displayed. If not specified, all seeds which match at least one group will be displayed.
 * `[ignore]`: A list of groups to ignore: their match information won't be displayed and they won't participate in the global match score.
-* `[center]`: The default center of the filter, act as a global offset for all criteria; world spawn by default.
+* `[defauts]`: Default parameters for all criteria
+  * `[center]`: The default center of the filter, act as a global offset for all criteria; world spawn if not specified.
+  * `[shape]`: The default shape for biome and structure criteria; `"circle"` if not specified.
 
 ## Criterion format
 
@@ -37,7 +39,6 @@ These properties are shared by all criteria:
 * `biomes`: A list of biome names. If one of these biomes is found, the criterion matches.
 * `[variants]`: If true, all variants of a biome will match their "main" counterpart. For example, a Forest M biome will match `["Forest"]`.
 * `[shape]`: The shape of the area. The possible values are : `"circle"`, `"square"`.  
-TODO: Do we want to have a square area or a circle area by default (which is the fastest/most useful?).
 
 ###Structure criterion
 * All the biome criterion properties' are usable in a structure criterion.
@@ -46,6 +47,8 @@ TODO: Do we want to have a square area or a circle area by default (which is the
 * `[cluster]`: If specified, search for a cluster of structures of the same type.
   * `number`: The number of structures in the cluster.
   * `[size]`: The maximum distance between each structure of the cluster. If not specified, there is no maximum distance.
+
+**Shorthand:** `"cluster": 42` is equivalent to `"cluster": { "number": 42 }`.
 
 ###And criterion
 * `and`: The list of criterion which must be matched. Children criteria with a score don't need to match for the `and` criterion to match. 
