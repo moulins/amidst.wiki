@@ -10,6 +10,10 @@ AMIDST uses a .json format to specify the search parameters; its syntax is be ex
 * An optional property is enclosed in brackets `[like this]`
 * Coordinates are notated `[x,y]`, for example `[150,-10]`
 * Unless specified, all optional booleans are `false` by default
+* Checkboxes indicate the status of the feature:
+  * No checkbox: not implemented
+  * [ ] Empty checkbox: parsing implemented
+  * [x] Full checkbox: fully implemented
 
 ## Root structure
 * `[groups]`: A list of named criteria (see criterion format below). The seed will be tested against each group, and the results displayed (unless the group is `ignore`'d).
