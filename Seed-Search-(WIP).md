@@ -36,22 +36,22 @@ These properties are shared by all criteria:
 
 ###Biome criterion
 * `radius`: The radius of the area to search the biome/structure in.
-* `biomes`: A list of biome names. If one of these biomes is found, the criterion matches.
+* `biomes`: A list of biome names (see the [[Biome Color Table]] for a list of possible biomes). If one of these biomes is found, the criterion matches.
 * `[variants]`: If true, all variants of a biome will match their "main" counterpart. For example, a Forest M biome will match `["Forest"]`.
 * `[shape]`: The shape of the area. The possible values are : `"circle"`, `"square"`, `"circle_nocheck"`, `"square_nocheck"`.  
 
 ###Structure criterion
-* All the biome criterion properties' are usable in a structure criterion.
+* All the biome criterion properties are usable in a structure criterion.
 * `structures`: A list of structure names. If one of these structures is found, the criterion matches.
 * `[biomes]`: If specified, only the structures which are on a biome in this list will match.
 * `[cluster]`: If specified, search for a cluster of structures of the same type.
   * `size`: The number of structures in the cluster.
   * `[radius]`: All structures must be inside a circle of this radius (i.e. the maximum distance between two structures is `2*radius`). If not specified, there is no maximum radius.
 
-**Shorthand:** `"cluster": 42` is equivalent to `"cluster": { "number": 42 }`.
+**Shorthand:** `"cluster": 42` is equivalent to `"cluster": { "size": 42 }`.
 
 ###And criterion
-* `and`: The list of criterion which must be matched. Children criteria with a score don't need to match for the `and` criterion to match. 
+* `and`: The list of criteria which must be matched. Children criteria with a score don't need to match for the `and` criterion to match. 
 
 **Shorthand:** `[...]` is equivalent to `{ "and": [...] }`.
 
@@ -60,7 +60,7 @@ These properties are shared by all criteria:
 * `[minScore]`: If specified, the sum of all of the children's score must be at least `minScore` for the criterion to match (0 by default).
 
 ###Group reference
-* `group`: The name of the group to reference. It is illegal for group references to form a cycle, directly or indirectly. If such a cycle is found, an error message will be displayed when launching the search.
+* `group`: The name of the group to reference. It is illegal for group references to form a cycle, directly or indirectly. If such a cycle exists, an error message will be displayed when launching the search.
 
 **Shorthand:** `"foo"` is equivalent to `{ "group": "foo" }`.
 
