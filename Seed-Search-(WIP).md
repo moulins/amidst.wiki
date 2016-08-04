@@ -4,7 +4,7 @@ This page describes a work-in-progress feature which may not be working as descr
 TODO: Write overview of the feature
 
 # Filter syntax
-AMIDST uses a .json format to specify the search parameters; its syntax is be explained here
+AMIDST uses a .json format to specify the search parameters; its syntax is explained here
 
 **Notes**
 * An optional property is enclosed in brackets `[like this]`
