@@ -38,15 +38,15 @@ These properties are shared by all criteria:
 * `radius`: The radius of the area to search the biome/structure in.
 * `biomes`: A list of biome names. If one of these biomes is found, the criterion matches.
 * `[variants]`: If true, all variants of a biome will match their "main" counterpart. For example, a Forest M biome will match `["Forest"]`.
-* `[shape]`: The shape of the area. The possible values are : `"circle"`, `"square"`.  
+* `[shape]`: The shape of the area. The possible values are : `"circle"`, `"square"`, `"circle_nocheck"`, `"square_nocheck"`.  
 
 ###Structure criterion
 * All the biome criterion properties' are usable in a structure criterion.
 * `structures`: A list of structure names. If one of these structures is found, the criterion matches.
 * `[biomes]`: If specified, only the structures which are on a biome in this list will match.
 * `[cluster]`: If specified, search for a cluster of structures of the same type.
-  * `number`: The number of structures in the cluster.
-  * `[size]`: The maximum distance between each structure of the cluster. If not specified, there is no maximum distance.
+  * `size`: The number of structures in the cluster.
+  * `[radius]`: All structures must be inside a circle of this radius (i.e. the maximum distance between two structures is `2*radius`). If not specified, there is no maximum radius.
 
 **Shorthand:** `"cluster": 42` is equivalent to `"cluster": { "number": 42 }`.
 
