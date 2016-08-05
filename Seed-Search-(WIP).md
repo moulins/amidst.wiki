@@ -19,7 +19,7 @@ AMIDST uses a .json format to specify the search parameters; its syntax is expla
 * `[groups]`: A list of named criteria (see criterion format below). The seed will be tested against each group, and the results displayed (unless the group is `ignore`'d).
 * `[match]`: A criterion used to filter the seeds: only the seeds which match this criterion will be displayed. If not specified, all seeds which match at least one group will be displayed.
 * `[ignore]`: A list of groups to ignore: their match information won't be displayed and they won't participate in the global match score.
-* `[defauts]`: Default parameters for all criteria
+* `[defaults]`: Default parameters for all criteria
   * `[center]`: The default center of the filter, act as a global offset for all criteria; world spawn if not specified.
   * `[shape]`: The default shape for biome and structure criteria; `"circle"` if not specified.
 
