@@ -60,6 +60,7 @@ These properties are shared by all criteria:
 
 ###Or criterion
 * [ ] `or`: The criterion will match if at least one of the criteria in this list matches.
+* [ ] `[min]`: If specified, at least `min` children must match for the criterion to match (1 by default).
 * [ ] `[minScore]`: If specified, the sum of all of the children's score must be at least `minScore` for the criterion to match (0 by default).
 
 ###Group reference
