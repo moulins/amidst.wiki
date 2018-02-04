@@ -33,15 +33,17 @@ There are five types of criterion:
 
 ### Shared properties
 These properties are shared by all criteria:
-* [x] `[center]`: The center of the criterion (default [0;0]). This is *always* relative to the parent's value (or the global value if the criterion has no parent).
 * [x] `[negate]`: Negate the criterion.
 * [ ] `[score]`: The score of the criterion. (see Scoring section below).
 
 ### Biome criterion
+The properties `center` and `radius` can also be specified on "containers" criteria (`and`, `or`), and will be inherited by all descendants, unless explicitely modified.
+
+* [x] `[center]`: The center of the criterion (default [0;0]). This is *always* relative to the parent's value (or the global value if the criterion has no parent).
 * [x] `radius`: The radius of the area to search the biome/structure in.
 * [x] `biomes`: A list of biome names (see the [[Biome Color Table]] for a list of possible biomes). If one of these biomes is found, the criterion matches.
 * [x] `[variants]`: If true, all variants of a biome will match their "main" counterpart. For example, a Forest M biome will match `["Forest"]`.
-* [x] `[shape]`: The shape of the area. The possible values are : `"circle"`, `"square"`, `"circle_nocheck"`, `"square_nocheck"`.  
+* [x] `[shape]`: The shape of the area. The possible values are : `"circle"`, `"square"`, `"circle_nocheck"`, `"square_nocheck"`. 
 
 ### Structure criterion
 * All the biome criterion properties are usable in a structure criterion.
@@ -60,7 +62,7 @@ These properties are shared by all criteria:
 
 ### Or criterion
 * [x] `or`: The criterion will match if at least one of the criteria in this list matches.
-* [ ] `[min]`: If specified, at least `min` children must match for the criterion to match (1 by default).
+* [x] `[min]`: If specified, at least `min` children must match for the criterion to match (1 by default).
 * [ ] `[minScore]`: If specified, the sum of all of the children's score must be at least `minScore` for the criterion to match (0 by default).
 
 ### Group reference
