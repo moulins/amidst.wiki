@@ -70,10 +70,7 @@ The properties `center` and `radius` can also be specified on "containers" crite
 
 **Shorthand:** `"foo"` is equivalent to `{ "group": "foo" }`.
 
-# Scoring
-TODO
-
-# Examles
+## Examles
 ```
 {
   "match":{
@@ -85,5 +82,8 @@ TODO
   }
 }
 ```
-
 TODO
+
+# Scoring
+TODO
+
