@@ -72,3 +72,18 @@ The properties `center` and `radius` can also be specified on "containers" crite
 
 # Scoring
 TODO
+
+# Examles
+```
+{
+  "match":{
+    "center": [0,0],
+    "radius": "20",
+    "biomes": ["Ocean"],
+    "variants": "false",
+    "shape": "circle"
+  }
+}
+```
+
+TODO
